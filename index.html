@@ -545,6 +545,14 @@ if (selectedMedia) {
     const reply = document.createElement("div");
     reply.className = "message";
     reply.innerText = "Ali: Haan bhai, bolo! 😊";
+   reply.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+  deleteMessage(reply);
+});
+
+reply.addEventListener("dblclick", function() {
+  deleteMessage(reply);
+});
     messages.appendChild(reply);
 }, 1000);
 function deleteMessage(targetMessage) {
