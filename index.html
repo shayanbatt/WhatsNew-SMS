@@ -560,6 +560,7 @@ function deleteMessage(targetMessage) {
     targetMessage.remove();
   }
 }
+  
 message.addEventListener("contextmenu", function(event) {
   event.preventDefault();
   deleteMessage(message);
@@ -569,6 +570,7 @@ message.addEventListener("dblclick", function() {
   deleteMessage(message);
 });
   messages.appendChild(message);
+  
   if (window.currentChatKey) {
     const saved = JSON.parse(
         localStorage.getItem(window.currentChatKey) || "[]"
