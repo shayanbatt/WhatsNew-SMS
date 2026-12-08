@@ -498,6 +498,24 @@ function addStatus() {
   const message = document.createElement("div");
 message.className = "message my-message";
 message.innerText = text; if (selectedMedia) {
+const time = document.createElement("small");
+time.innerText = new Date().toLocaleTimeString([], {
+  hour: "2-digit",
+  minute: "2-digit"
+});
+
+time.style.marginLeft = "8px";
+time.style.fontSize = "11px";
+time.style.color = "#667781";
+
+message.appendChild(time);
+
+const tick = document.createElement("span");
+tick.innerText = " ✓✓";
+tick.style.color = "#53bdeb";
+tick.style.marginLeft = "4px";
+
+message.appendChild(tick)
   const url = URL.createObjectURL(selectedMedia);
   let media;
 
