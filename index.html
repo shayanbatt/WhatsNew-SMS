@@ -559,13 +559,7 @@ function handleMedia(event) {
 }
 
 
-  media.style.display = "block";
-  message.appendChild(media);
-  messages.appendChild(message);
-  messages.scrollTop = messages.scrollHeight;
-
-  event.target.value = "";
-}  
+  
 function openGroupChat(groupName, members) {
     document.getElementById("home").style.display = "none";
 window.currentChatKey = "group_" + groupName;
