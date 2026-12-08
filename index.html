@@ -547,13 +547,18 @@ if (selectedMedia) {
     reply.innerText = "Ali: Haan bhai, bolo! 😊";
     messages.appendChild(reply);
 }, 1000);
-message.addEventListener("contextmenu", function(event) {
-  event.preventDefault();
-
+function deleteMessage() {
   if (confirm("Delete this message?")) {
     message.remove();
   }
+}
+
+message.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+  deleteMessage();
 });
+
+message.addEventListener("dblclick", deleteMessage);
   messages.appendChild(message);
   if (window.currentChatKey) {
     const saved = JSON.parse(
