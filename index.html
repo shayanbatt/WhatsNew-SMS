@@ -508,14 +508,22 @@ time.style.marginLeft = "8px";
 time.style.fontSize = "11px";
 time.style.color = "#667781";
 
-message.appendChild(time);
 
 const tick = document.createElement("span");
 tick.innerText = " ✓✓";
 tick.style.color = "#53bdeb";
 tick.style.marginLeft = "4px";
 
-message.appendChild(tick)
+const footer = document.createElement("div");
+footer.style.display = "flex";
+footer.style.justifyContent = "flex-end";
+footer.style.alignItems = "center";
+footer.style.gap = "4px";
+footer.style.marginTop = "3px";
+
+footer.appendChild(time);
+footer.appendChild(tick);
+message.appendChild(footer);
 if (selectedMedia) {
   const url = URL.createObjectURL(selectedMedia);
   let media;
