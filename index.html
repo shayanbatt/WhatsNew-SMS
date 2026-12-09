@@ -556,10 +556,11 @@ reply.addEventListener("dblclick", function() {
     messages.appendChild(reply);
 }, 1000);
 function deleteMessage(targetMessage) {
-  if (confirm("Delete this message?")) {
+if (confirm("Delete this message?")) {
     targetMessage.remove();
-  }
-  
+}
+}
+
 message.addEventListener("contextmenu", function(event) {
   event.preventDefault();
   deleteMessage(message);
