@@ -498,6 +498,8 @@ function addStatus() {
   const message = document.createElement("div");
 message.className = "message my-message";
 message.innerText = text;
+message.style.display = "flex";
+message.style.flexDirection = "column";  
 const time = document.createElement("small");
 time.innerText = new Date().toLocaleTimeString([], {
   hour: "2-digit",
