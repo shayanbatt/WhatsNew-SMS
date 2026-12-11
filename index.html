@@ -287,7 +287,7 @@ body {
   <div class="chat-screen" id="chatScreen">
 <div class="chat-header">
   <button onclick="goBack()">←</button>
-  <h3 id="title">Chat</h3>
+  <h3 id="chatTitle">Chat</h3>
 </div>
     <div class="messages" id="messages">
       <div class="message">
@@ -314,7 +314,7 @@ window.currentChatKey = null;
 
   document.getElementById("backButton").style.display = "none";
 
-  document.getElementById("title").innerText = name;
+  document.getElementById("chatTitle").innerText = name;
 
   document.getElementById("messageInput").focus();
 }
