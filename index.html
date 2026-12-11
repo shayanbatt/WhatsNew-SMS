@@ -309,7 +309,7 @@ body {
 function openChat(name, letter) {
 window.currentChatKey = null;
   document.getElementById("home").style.display = "none";
-
+document.querySelector(".header").style.display = "none";
   document.getElementById("chatScreen").style.display = "flex";
 
   document.getElementById("backButton").style.display = "none";
@@ -321,6 +321,7 @@ window.currentChatKey = null;
 
 function goBack() {
   document.getElementById("chatScreen").style.display = "none";
+  document.querySelector(".header").style.display = "flex";
   document.getElementById("home").style.display = "flex";
 }
 
