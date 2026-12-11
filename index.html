@@ -205,6 +205,25 @@ body {
   font-size: 14px;
   cursor: pointer;
 }
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #075e54;
+  color: white;
+  padding: 12px;
+}
+
+.chat-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+.chat-header h3 {
+  margin: 0;
+}
 </style>
 </head>
 
@@ -276,7 +295,10 @@ body {
 <div class="input-area">
 <input id="messageInput" type="text" placeholder="Type a message...">
   <button type="button" onclick="document.getElementById('mediaInput').click()">📎</button>
-
+<div class="chat-header">
+  <button onclick="goBack()">←</button>
+  <h3 id="title">Chat</h3>
+</div>
 <input type="file" id="mediaInput" accept="image/,video/,audio/*" hidden onchange="handleMedia(event)">
  <button onclick="sendMessage()">➤</button 
 
