@@ -224,6 +224,12 @@ body {
 .chat-header h3 {
   margin: 0;
 }
+  #chatStatus {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: white;
+  opacity: 0.85;
+}
 </style>
 </head>
 
@@ -287,7 +293,9 @@ body {
   <div class="chat-screen" id="chatScreen">
 <div class="chat-header">
   <button onclick="goBack()">←</button>
+<div>
   <h3 id="chatTitle">Chat</h3>
+  <p id="chatStatus">online</p>
 </div>
     <div class="messages" id="messages">
       <div class="message">
