@@ -24,85 +24,113 @@ body {
   background: white;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .header {
-  background: #0879c9;
+  background: #075e54;
   color: white;
   padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.back {
-  font-size: 25px;
-  cursor: pointer;
-  display: none;
-}
-
-.header h1 {
   font-size: 22px;
+  font-weight: bold;
+}
+
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .search {
   padding: 10px;
-  background: #f0f2f5;
+  background: white;
 }
 
 .search input {
   width: 100%;
-  padding: 12px;
+  padding: 11px;
   border: none;
+  background: #f0f2f5;
   border-radius: 20px;
   outline: none;
 }
 
 .chat-list {
   flex: 1;
+  overflow-y: auto;
 }
 
-.chat {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 15px;
-    border-bottom: 1px solid #eeeeee;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.chat:hover {
-  background: #f5f5f5;
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  gap: 12px;
 }
 
 .avatar {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: #0879c9;
+  background: #075e54;
   color: white;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 22px;
-  margin-right: 15px;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.chat-info {
+  flex: 1;
 }
 
 .chat-info h3 {
-    margin: 0 0 5px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #111b21;
+  font-size: 16px;
+  margin-bottom: 5px;
 }
+
 .chat-info p {
-    margin: 0;
-    color: #667781;
-    font-size: 14px;
+  color: #667781;
+  font-size: 13px;
 }
-.chat-info p {
-  color: #777;
-  font-size: 14px;
+
+.nav {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-top: 1px solid #ddd;
+  padding: 10px 2px;
+}
+
+.nav button {
+  border: none;
+  background: none;
+  color: #54656f;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nav button span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.bottom-buttons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.bottom-buttons button {
+  background: #075e54;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 20px;
 }
 
 .chat-screen {
@@ -110,570 +138,152 @@ body {
   flex: 1;
   flex-direction: column;
   background: #e5ddd5;
+  min-height: 0;
 }
 
-.messages {
-  flex: 1;
-  padding: 15px;
-  overflow-y: auto;
-}
-
-.message {
-    background: white;
-    padding: 10px 14px;
-    border-radius: 8px 8px 8px 0;
-    margin-bottom: 10px;
-    width: fit-content;
-    max-width: 75%;
-    box-shadow: 0 1px 2px #00000020;
-}
-
-.my-message {
-    background: #d9fdd3;
-    margin-left: auto;
-    border-radius: 8px 8px 0 8px;
-}
-
-.input-area {
-    display: flex;
-    padding: 10px;
-    background: #f0f2f5;
-    gap: 8px;
-    align-items: center;
-}
-
-.input-area input {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  outline: none;
-}
-
-.input-area button {
-    border: none;
-    background: #00a884;
-    color: white;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 18px;
-}
-
-.bottom {
-  display: flex;
-  justify-content: space-around;
-  padding: 14px;
-  border-top: 1px solid #ddd;
-}
-
-.bottom button {
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-.message {
-    display: block;
-    width: fit-content;
-    max-width: 80%;
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 12px;
-    background: white;
-}
-
-.my-message {
-  margin-left: auto;
-  background: #d1f7c4;
-  text-align: right;
-}
-  .bottom-nav {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: white;
-  border-top: 1px solid #ddd;
-  padding: 10px 0;
-  width: 100%;
-}
-
-.bottom-nav button {
-  border: none;
-  background: transparent;
-  color: #444;
-  font-size: 14px;
-  cursor: pointer;
-}
 .chat-header {
-  display: flex;
-  align-items: center;
-  gap: 15px;
   background: #075e54;
   color: white;
   padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .chat-header button {
   background: none;
+  color: white;
   border: none;
+  font-size: 22px;
+}
+
+.chat-header .avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  background: #128c7e;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  background: white;
+  padding: 9px 11px;
+  border-radius: 10px;
+  margin: 6px 0;
+  max-width: 80%;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  align-self: flex-start;
+}
+
+.my-message {
+  background: #d9fdd3;
+  align-self: flex-end;
+}
+
+.message-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: #667781;
+  font-size: 10px;
+}
+
+.tick {
+  color: #53bdeb;
+}
+
+.message img,
+.message video {
+  max-width: 220px;
+  border-radius: 7px;
+  display: block;
+}
+
+.message audio {
+  max-width: 220px;
+}
+
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px;
+  background: #f0f2f5;
+}
+
+.input-area input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  border-radius: 22px;
+  padding: 12px;
+  font-size: 15px;
+  background: white;
+}
+
+.input-area button {
+  border: none;
+  background: #075e54;
   color: white;
-  font-size: 24px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  font-size: 19px;
 }
 
-.chat-header h3 {
-  margin: 0;
+#mediaInput {
+  display: none;
 }
-  #chatStatus {
-  margin: 2px 0 0 0;
-  font-size: 12px;
+
+.tab-screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  background: white;
+}
+
+.tab-screen h2 {
+  margin-bottom: 15px;
+}
+
+.tab-screen button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #075e54;
   color: white;
-  opacity: 0.85;
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-  <div class="header">
-    <div class="back" id="backButton" onclick="goBack()">←</div>
-    <h1 id="title">WhatsNew SMS</h1>
-  </div>
-
-  <div id="home">
-<div class="bottom-nav">
-  <button onclick="showTab('Chats')">💬<br>Chats</button>
- <button onclick="showTab('Status')">◉<br>Updates</button>
-  <button onclick="showTab('Group')">👥<br>Groups</button>
-  <button onclick="showTab('Calls')">☎️<br>Calls</button>
-  <button onclick="showTab('Lock')">🔒<br>Lock</button> 
-</div>
-    <div class="search">
-      <input type="text" placeholder="Search chats">
-    </div>
-
-    <div class="chat-list">
-
-      <div class="chat" onclick="openChat('Ali','A')">
-        <div class="avatar">A</div>
-        <div class="chat-info">
-          <h3>Ali</h3>
-          <p>Hello! How are you?</p>
-        </div>
-      </div>
-
-      <div class="chat" onclick="openChat('Shahid','S')">
-        <div class="avatar">S</div>
-        <div class="chat-info">
-          <h3>Shahid</h3>
-          <p>See you tomorrow 👍</p>
-        </div>
-      </div>
-
-      <div class="chat" onclick="openChat('Family','F')">
-        <div class="avatar">F</div>
-        <div class="chat-info">
-          <h3>Family</h3>
-          <p>Good morning everyone ❤️</p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="bottom">
-      <button>💬 Chats</button>
-      <button>👥 Contacts</button>
-      <button>⚙️ Settings</button>
-    </div>
-
-  </div>
-<div class="chat-header">
-  <h3 id="chatTitle">Chat</h3>
-  <p id="chatStatus">online</p>
-</div>
-    <div class="messages" id="messages">
-      <div class="message">
-        Hello 👋
-      </div>
-    </div>
-
-<div class="input-area">
-<input id="messageInput" type="text" placeholder="Type a message...">
-  <button type="button" onclick="document.getElementById('mediaInput').click()">📎</button>
-
-<input type="file" id="mediaInput" accept="image/,video/,audio/*" hidden onchange="handleMedia(event)">
- <button onclick="sendMessage()">➤</button 
-
-</div>
-
-<script>
-
-function openChat(name, letter) {
-window.currentChatKey = null;
-  document.getElementById("home").style.display = "none";
-document.querySelector(".header").style.display = "none";
-  document.getElementById("chatScreen").style.display = "flex";
-
-  document.getElementById("backButton").style.display = "none";
-
-  document.getElementById("chatTitle").innerText = name;
-  document.getElementById('chatAvatar').innerText = letter;
-  document.getElementById("messageInput").focus();
+  margin: 5px 3px;
 }
 
-function goBack() {
-  document.getElementById("chatScreen").style.display = "none";
-  document.querySelector(".header").style.display = "flex";
-  document.getElementById("home").style.display = "flex";
+.tab-item {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
 }
 
-function showTab(tab) {
-    const home = document.getElementById("home");
-    const chatScreen = document.getElementById("chatScreen");
-    let tabScreen = document.getElementById("tabScreen");
-
-    if (tab === "Chats") {
-        home.style.display = "flex";
-        chatScreen.style.display = "none";
-        if (tabScreen) tabScreen.style.display = "none";
-        return;
-    }
-
-    home.style.display = "none";
-    chatScreen.style.display = "none";
-
-    if (!tabScreen) {
-        tabScreen = document.createElement("div");
-        tabScreen.id = "tabScreen";
-        tabScreen.style.background = "white";
-        tabScreen.style.padding = "20px";
-        tabScreen.style.minHeight = "400px";
-        home.parentNode.insertBefore(tabScreen, home.nextSibling);
-    }
-
-    tabScreen.style.display = "block";
-
-    if (tab === "Status" || tab === "Updates") {
-        tabScreen.innerHTML = `
-            <h2>Updates</h2>
-            <h3>My Status</h3>
-            <button onclick="alert('Add Status feature coming soon!')">
-                + Add a status
-            </button>
-            <hr>
-            <p>Ali - Hello everyone 👋</p>
-            <p>Shahid - Have a nice day 👍</p>
-        `;
-    }
-    else if (tab === "Groups" || tab === "Group") {
-        tabScreen.innerHTML = `
-            <h2>My Groups</h2>
-            <button onclick="createGroup()">+ Create New Group</button>
-            <hr>
-            <div id="groupList">
-                <p>No groups created yet.</p>
-            </div>
-        `;
-    }
-    else if (tab === "Calls" || tab === "Call") {
-        tabScreen.innerHTML = `
-            <h2>📞 Calls</h2>
-            <div style="padding:15px;">
-                <h3>Recent Calls</h3>
-                <p>📞 No calls yet</p>
-                <hr>
-                <button onclick="alert('Voice calling feature coming soon!')">
-                    📞 Voice Call
-                </button>
-                <button onclick="alert('Video calling feature coming soon!')">
-                    📹 Video Call
-                </button>
-            </div>
-        `;
-    }
-    else if (tab === "Lock") {
-    tabScreen.innerHTML = `
-        <h2>🔒 App Lock</h2>
-        <p>Protect your chats with a PIN.</p>
-
-        <button onclick="setAppPin()">
-            🔑 Set PIN
-        </button>
-
-        <button onclick="lockApp()">
-            🔒 Lock Now
-        </button>
-
-        <button onclick="unlockApp()">
-            🔓 Unlock
-        </button>
-
-        <hr>
-        <p id="lockMessage">Your app is protected.</p>
-    `;
-      tabScreen.querySelectorAll("button")[0].onclick = setAppPin;
-tabScreen.querySelectorAll("button")[1].onclick = lockApp;
-tabScreen.querySelectorAll("button")[2].onclick = unlockApp;
-}
-    else {
-        tabScreen.innerHTML = `
-            <h2>${tab}</h2>
-            <p>Coming soon...</p>
-        `;
-    }
-}
-  function setAppPin() {
-    const pin = prompt("Create 4-digit PIN:");
-
-    if (!pin) return;
-
-    if (!/^\d{4}$/.test(pin)) {
-        alert("PIN must be exactly 4 digits!");
-        return;
-    }
-
-    localStorage.setItem("appPin", pin);
-    alert("PIN successfully set!");
+.tab-item p {
+  margin-top: 5px;
+  color: #667781;
 }
 
-function lockApp() {
-    const pin = localStorage.getItem("appPin");
-
-    if (!pin) {
-        alert("First set your PIN!");
-        return;
-    }
-
-    document.getElementById("lockMessage").innerText =
-        "App is locked!";
-}
-
-function unlockApp() {
-    const savedPin = localStorage.getItem("appPin");
-
-    if (!savedPin) {
-        alert("First set your PIN!");
-        return;
-    }
-
-    const enteredPin = prompt("Enter your PIN:");
-
-    if (enteredPin === savedPin) {
-        document.getElementById("lockMessage").innerText =
-            "App unlocked successfully!";
-        alert("Correct PIN!");
-    } else {
-        alert("Wrong PIN!");
-    }
-}
-  function createGroup() {
-    const groupName = prompt("Enter Group Name:");
-
-    if (!groupName || groupName.trim() === "") {
-        return;
-    }
-
-    const members = prompt("Enter Members Names:") || "";
-
-    const groupList = document.getElementById("groupList");
-
-    if (!groupList) return;
-
-    if (groupList.innerText.includes("No groups created yet.")) {
-        groupList.innerHTML = "";
-    }
-
-    const groupItem = document.createElement("div");
-    groupItem.style.padding = "12px";
-    groupItem.style.borderBottom = "1px solid #ddd";
-
-    const title = document.createElement("h3");
-    title.textContent = "👥 " + groupName;
-title.style.cursor = "pointer";
-
-title.onclick = function() {
-    openGroupChat(groupName, members);
-};
-    const memberText = document.createElement("p");
-    memberText.textContent = "Members: " + members;
-
-    groupItem.appendChild(title);
-    groupItem.appendChild(memberText);
-
-    groupList.appendChild(groupItem);
-}
-function addStatus() {
-  const statusText = prompt("Apna status likho:");
-
-  if (!statusText || statusText.trim() === "") {
-    return;
-  }
-
-  const statusItem = document.createElement("p");
-  statusItem.textContent = "You - " + statusText.trim();
-
-  document.getElementById("tabScreen").appendChild(statusItem);
-}function sendMessage() {
-  const input = document.getElementById("messageInput");
-  const messages = document.getElementById("messages");
-  const text = input.value.trim();
-
- if (text === "" && !selectedMedia) return;
-
-  const message = document.createElement("div");
-message.className = "message my-message";
-message.innerText = text;
-message.style.display = "flex";
-message.style.flexDirection = "column";  
-const time = document.createElement("small");
-time.innerText = new Date().toLocaleTimeString([], {
-  hour: "2-digit",
-  minute: "2-digit"
-});
-
-time.style.marginLeft = "8px";
-time.style.fontSize = "9px";
-time.style.color = "#667781";
-
-
-const tick = document.createElement("span");
-tick.innerText = " ✓✓";
-tick.style.fontSize = "10px";
-tick.style.color = "#53bdeb";
-tick.style.marginLeft = "4px";
-
-const footer = document.createElement("div");
-footer.style.display = "flex";
-footer.style.justifyContent = "flex-end";
-footer.style.alignItems = "center";
-footer.style.gap = "4px";
-footer.style.marginTop = "3px";
-
-footer.appendChild(time);
-footer.appendChild(tick);
-message.appendChild(footer);
-if (selectedMedia) {
-  const url = URL.createObjectURL(selectedMedia);
-  let media;
-
-  if (selectedMedia.type.startsWith("image/")) {
-    media = document.createElement("img");
-    media.src = url;
-  } else if (selectedMedia.type.startsWith("video/")) {
-    media = document.createElement("video");
-    media.src = url;
-    media.controls = true;
-  } else if (selectedMedia.type.startsWith("audio/")) {
-    media = document.createElement("audio");
-    media.src = url;
-    media.controls = true;
-  }
-
-  if (media) {
-    media.style.maxWidth = "220px";
-    message.appendChild(media);
-  }
-
-  selectedMedia = null;
-}
-  
-  setTimeout(function() {
-    const reply = document.createElement("div");
-    reply.className = "message";
-  const replies = [
-  "Ali: Haan bhai, bolo!",
-  "Ali: Kya baat hai?",
-  "Ali: Sab theek?",
-  "Ali: Haan, batao.",
-  "Ali: Aur sunao!"
-];
-
-reply.innerText = replies[Math.floor(Math.random() * replies.length)];
-   reply.addEventListener("contextmenu", function(event) {
-  event.preventDefault();
-  deleteMessage(reply);
-});
-
-reply.addEventListener("dblclick", function() {
-  deleteMessage(reply);
-});
-    messages.appendChild(reply);
-}, 1000);
-function deleteMessage(targetMessage) {
-if (confirm("Delete this message?")) {
-    targetMessage.remove();
-}
-}
-
-message.addEventListener("contextmenu", function(event) {
-  event.preventDefault();
-  deleteMessage(message);
-});
-
-message.addEventListener("dblclick", function() {
-  deleteMessage(message);
-});
-  messages.appendChild(message);
-  
-  if (window.currentChatKey) {
-    const saved = JSON.parse(
-        localStorage.getItem(window.currentChatKey) || "[]"
-    );
-
-    saved.push({
-        text: message.innerText,
-        className: message.className
-    });
-
-    localStorage.setItem(
-        window.currentChatKey,
-        JSON.stringify(saved)
-    );
-}
- 
-  input.value = "";
-  messages.scrollTop = messages.scrollHeight;
-}
-let selectedMedia = null;
-
-function handleMedia(event) {
-  selectedMedia = event.target.files[0];
-  if (selectedMedia) {
-    alert("Photo selected. Now press Send.");
-  }
-}
-
-
-  
-function openGroupChat(groupName, members) {
-    document.getElementById("home").style.display = "none";
-window.currentChatKey = "group_" + groupName;
-    document.getElementById("chatScreen").style.display = "flex";
-
-    document.getElementById("backButton").style.display = "block";
-
-    document.getElementById("title").innerText = groupName;
-
-    const messages = document.getElementById("messages");
-    messages.innerHTML = "";
-const savedMessages = JSON.parse(
-    localStorage.getItem(window.currentChatKey) || "[]"
-);
-
-savedMessages.forEach(function(item) {
-    const oldMessage = document.createElement("div");
-    oldMessage.className = item.className;
-    oldMessage.innerText = item.text;
-    messages.appendChild(oldMessage);
-});
-    const info = document.createElement("div");
-    info.className = "message";
-    info.innerText = "Group Members: " + members;
-
-    messages.appendChild(info);
-
-    document.getElementById("messageInput").focus();
-}
-</script>
+.status-circle {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #25d366;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  c
