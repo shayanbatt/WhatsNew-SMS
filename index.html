@@ -289,11 +289,7 @@ body {
     </div>
 
   </div>
-
-  <div class="chat-screen" id="chatScreen">
 <div class="chat-header">
-  <button onclick="goBack()">←</button>
-<div>
   <h3 id="chatTitle">Chat</h3>
   <p id="chatStatus">online</p>
 </div>
@@ -323,7 +319,7 @@ document.querySelector(".header").style.display = "none";
   document.getElementById("backButton").style.display = "none";
 
   document.getElementById("chatTitle").innerText = name;
-
+   document.getElementById('chatTitle').innerText = name;
   document.getElementById("messageInput").focus();
 }
 
