@@ -20,6 +20,7 @@ body {
 .app {
   max-width: 500px;
   height: 100vh;
+  height: 100dvh;
   margin: auto;
   background: white;
   display: flex;
@@ -28,165 +29,188 @@ body {
 }
 
 .header {
-  background: #075e54;
+  background: #0879c9;
   color: white;
   padding: 16px;
-  font-size: 22px;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.home {
+.header h1 {
+  font-size: 22px;
+}
+
+.back {
+  font-size: 25px;
+  cursor: pointer;
+  display: none;
+}
+
+#home {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.bottom-nav button {
+  border: none;
+  background: transparent;
+  color: #444;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .search {
   padding: 10px;
-  background: white;
+  background: #f0f2f5;
 }
 
 .search input {
   width: 100%;
-  padding: 11px;
+  padding: 12px;
   border: none;
-  background: #f0f2f5;
   border-radius: 20px;
   outline: none;
 }
 
 .chat-list {
   flex: 1;
-  overflow-y: auto;
 }
 
-.chat-item {
+.chat {
   display: flex;
   align-items: center;
-  padding: 13px;
+  gap: 12px;
+  padding: 14px 15px;
   border-bottom: 1px solid #eee;
   cursor: pointer;
-  gap: 12px;
+}
+
+.chat:hover {
+  background: #f5f5f5;
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  background: #075e54;
+  background: #0879c9;
   color: white;
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: 20px;
-}
-
-.chat-info {
-  flex: 1;
+  align-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
 }
 
 .chat-info h3 {
-  font-size: 16px;
   margin-bottom: 5px;
+  font-size: 16px;
+  color: #111b21;
 }
 
 .chat-info p {
   color: #667781;
-  font-size: 13px;
+  font-size: 14px;
 }
 
-.nav {
+.bottom {
   display: flex;
   justify-content: space-around;
-  background: white;
+  padding: 14px;
   border-top: 1px solid #ddd;
-  padding: 10px 2px;
 }
 
-.nav button {
+.bottom button {
   border: none;
   background: none;
-  color: #54656f;
-  font-size: 12px;
   cursor: pointer;
-}
-
-.nav button span {
-  display: block;
-  font-size: 20px;
-  margin-bottom: 4px;
-}
-
-.bottom-buttons {
-  display: flex;
-  justify-content: space-around;
-  padding: 10px;
-  border-top: 1px solid #eee;
-}
-
-.bottom-buttons button {
-  background: #075e54;
-  color: white;
-  border: none;
-  padding: 9px 16px;
-  border-radius: 20px;
 }
 
 .chat-screen {
   display: none;
   flex: 1;
+  min-height: 0;
   flex-direction: column;
   background: #e5ddd5;
-  min-height: 0;
 }
 
 .chat-header {
-  background: #075e54;
-  color: white;
-  padding: 12px;
   display: flex;
   align-items: center;
   gap: 12px;
+  background: #075e54;
+  color: white;
+  padding: 10px;
 }
 
 .chat-header button {
   background: none;
-  color: white;
   border: none;
-  font-size: 22px;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
 }
 
 .chat-header .avatar {
-  width: 38px;
-  height: 38px;
-  font-size: 16px;
-  background: #128c7e;
+  width: 42px;
+  height: 42px;
+  background: #00a884;
+}
+
+#chatStatus {
+  font-size: 12px;
+  margin-top: 3px;
 }
 
 .messages {
   flex: 1;
+  min-height: 0;
+  padding: 15px;
   overflow-y: auto;
-  padding: 12px;
   display: flex;
   flex-direction: column;
 }
 
 .message {
   background: white;
-  padding: 9px 11px;
-  border-radius: 10px;
-  margin: 6px 0;
-  max-width: 80%;
+  padding: 9px 12px;
+  border-radius: 8px 8px 8px 0;
+  margin-bottom: 10px;
   width: fit-content;
+  max-width: 80%;
   overflow-wrap: anywhere;
-  font-size: 15px;
-  align-self: flex-start;
+  box-shadow: 0 1px 2px #00000020;
 }
 
 .my-message {
   background: #d9fdd3;
-  align-self: flex-end;
+  margin-left: auto;
+  border-radius: 8px 8px 0 8px;
+}
+
+.message img,
+.message video {
+  max-width: 220px;
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.message audio {
+  max-width: 220px;
+  width: 100%;
 }
 
 .message-footer {
@@ -195,62 +219,49 @@ body {
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  color: #667781;
   font-size: 10px;
+  color: #667781;
 }
 
 .tick {
   color: #53bdeb;
-}
-
-.message img,
-.message video {
-  max-width: 220px;
-  border-radius: 7px;
-  display: block;
-}
-
-.message audio {
-  max-width: 220px;
+  font-size: 12px;
 }
 
 .input-area {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px;
+  padding: 10px;
   background: #f0f2f5;
+  gap: 8px;
+  align-items: center;
 }
 
 .input-area input[type="text"] {
   flex: 1;
   min-width: 0;
-  border: none;
-  outline: none;
-  border-radius: 22px;
   padding: 12px;
-  font-size: 15px;
-  background: white;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
 }
 
 .input-area button {
   border: none;
-  background: #075e54;
+  background: #00a884;
   color: white;
-  width: 43px;
-  height: 43px;
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
-  font-size: 19px;
-}
-
-#mediaInput {
-  display: none;
+  cursor: pointer;
+  font-size: 18px;
+  flex-shrink: 0;
 }
 
 .tab-screen {
+  display: none;
   flex: 1;
+  padding: 20px;
   overflow-y: auto;
-  padding: 15px;
   background: white;
 }
 
@@ -260,30 +271,337 @@ body {
 
 .tab-screen button {
   padding: 10px 14px;
-  border: none;
-  border-radius: 7px;
-  background: #075e54;
+  margin: 7px 5px 7px 0;
+  background: #00a884;
   color: white;
-  margin: 5px 3px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.tab-item {
-  padding: 14px;
-  border-bottom: 1px solid #eee;
+.tab-screen p {
+  margin: 12px 0;
 }
 
-.tab-item p {
-  margin-top: 5px;
-  color: #667781;
+.tab-screen hr {
+  margin: 15px 0;
+  border: 0;
+  border-top: 1px so
+
+  <h3>Recent Calls</h3>
+      <p>No calls yet</p>
+      <hr>
+      <button onclick="alert('Voice calling feature coming soon!')">
+        📞 Voice Call
+      </button>
+      <button onclick="alert('Video calling feature coming soon!')">
+        📹 Video Call
+      </button>
+    `;
+  }
+
+  else if (tab === "Lock") {
+    tabScreen.innerHTML = `
+      <h2>🔒 App Lock</h2>
+      <p>Protect your chats with a PIN.</p>
+      <button onclick="setAppPin()">🔑 Set PIN</button>
+      <button onclick="lockApp()">🔒 Lock Now</button>
+      <button onclick="unlockApp()">🔓 Unlock</button>
+      <hr>
+      <p id="lockMessage">Your app is protected.</p>
+    `;
+  }
 }
 
-.status-circle {
-  width: 48px;
-  height: 48px;
-  border: 3px solid #25d366;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 10px;
-  c
+function addStatus() {
+  const statusText = prompt("Apna status likho:");
+  if (!statusText || !statusText.trim()) return;
+
+  const statuses = JSON.parse(
+    localStorage.getItem("statuses") || "[]"
+  );
+
+  statuses.push(statusText.trim());
+  localStorage.setItem("statuses", JSON.stringify(statuses));
+  showTab("Status");
+}
+
+function createGroup() {
+  const groupName = prompt("Enter Group Name:");
+  if (!groupName || !groupName.trim()) return;
+
+  const members = prompt("Enter Members Names:") || "";
+
+  const groups = JSON.parse(
+    localStorage.getItem("groups") || "[]"
+  );
+
+  groups.push({
+    name: groupName.trim(),
+    members: members
+  });
+
+  localStorage.setItem("groups", JSON.stringify(groups));
+  renderGroups();
+}
+
+function renderGroups() {
+  const groupList = document.getElementById("groupList");
+  if (!groupList) return;
+
+  groupList.innerHTML = "";
+
+  const groups = JSON.parse(
+    localStorage.getItem("groups") || "[]"
+  );
+
+  if (groups.length === 0) {
+    groupList.innerHTML = "<p>No groups created yet.</p>";
+    return;
+  }
+
+  groups.forEach(function(group) {
+    const item = document.createElement("div");
+    item.className = "group-item";
+
+    const title = document.createElement("h3");
+    title.innerText = "👥 " + group.name;
+
+    const members = document.createElement("p");
+    members.innerText = "Members: " + group.members;
+
+    item.appendChild(title);
+    item.appendChild(members);
+
+    item.onclick = function() {
+      openGroupChat(group.name, group.members);
+    };
+
+    groupList.appendChild(item);
+  });
+}
+
+function openGroupChat(groupName, members) {
+  currentChatName = groupName;
+  currentChatLetter = "G";
+  currentChatKey = "group_" + groupName;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("tabScreen").style.display = "none";
+  document.getElementById("mainHeader").style.display = "none";
+  document.getElementById("chatScreen").style.display = "flex";
+
+  document.getElementById("chatTitle").innerText = groupName;
+  document.getElementById("chatAvatar").innerText = "G";
+
+  renderMessages();
+  document.getElementById("messageInput").focus();
+}
+
+function createMessageElement(
+  text, mine, mediaType, mediaData, save
+) {
+  const messages = document.getElementById("messages");
+
+  const message = document.createElement("div");
+  message.className = mine ? "message my-message" : "message";
+
+  const messageText = document.createElement("div");
+  messageText.className = "message-text";
+  messageText.innerText = text || "";
+
+  message.appendChild(messageText);
+
+  if (mediaType && mediaData) {
+    const media = document.createElement(mediaType);
+    media.src = mediaData;
+
+    if (mediaType === "video" || mediaType === "audio") {
+      media.controls = true;
+    }
+
+    message.appendChild(media);
+    message.dataset.mediaData = mediaData;
+  }
+
+  const footer = document.createElement("div");
+  footer.className = "message-footer";
+
+  const time = document.createElement("small");
+  time.innerText = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  footer.appendChild(time);
+
+  if (mine) {
+    const tick = document.createElement("span");
+    tick.className = "tick";
+    tick.innerText = "✓✓";
+    footer.appendChild(tick);
+  }
+
+  message.appendChild(footer);
+
+  message.addEventListener("dblclick", function() {
+    deleteMessage(message);
+  });
+ message.addEv
+  messages.appendChild(message);
+
+  if (save) saveMessages();
+
+  messages.scrollTop = messages.scrollHeight;
+  return message;
+}
+
+function deleteMessage(targetMessage) {
+  if (confirm("Delete this message?")) {
+    targetMessage.remove();
+    saveMessages();
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
+
+  if (!text && !selectedMedia) return;
+  if (!currentChatKey) return;
+
+  if (selectedMedia) {
+    const file = selectedMedia;
+
+    const mediaType = file.type.startsWith("image/")
+      ? "image"
+      : file.type.startsWith("video/")
+      ? "video"
+      : file.type.startsWith("audio/")
+      ? "audio"
+      : "";
+
+    if (!mediaType) {
+      alert("Unsupported file type.");
+      return;
+    }
+
+    const reader = new FileReader();
+    if (selectedMedia) {
+    const file = selectedMedia;
+
+    const mediaType = file.type.startsWith("image/")
+      ? "image"
+      : file.type.startsWith("video/")
+      ? "video"
+      : file.type.startsWith("audio/")
+      ? "audio"
+      : "";
+
+    if (!mediaType) {
+      alert("Unsupported file type.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      createMessageElement(
+        text, true, mediaType, event.target.result, true
+      );
+
+      input.value = "";
+      selectedMedia = null;
+      document.getElementById("mediaInput").value = "";
+
+      sendAutoReply();
+    };
+
+    reader.readAsDataURL(file);
+
+  } else {
+    createMessageElement(text, true, "", "", true);
+    input.value = "";
+    sendAutoReply();
+  }
+}
+
+function sendAutoReply() {
+  const replies = [
+    "Ali: Haan bhai, bolo!",
+    "Ali: Kya baat hai?",
+    "Ali: Sab theek?",
+    "Ali: Haan, batao.",
+  Ali: Aur sunao!"
+  ];
+
+  const reply = replies[
+    Math.floor(Math.random() * replies.length)
+  ];
+
+  const replyKey = currentChatKey;
+
+  setTimeout(function() {
+    if (currentChatKey !== replyKey) return;
+
+    createMessageElement(
+      reply, false, "", "", true
+    );
+  }, 1000);
+}
+
+function handleMedia(event) {
+  selectedMedia = event.target.files[0];
+
+  if (selectedMedia) {
+    alert("Photo selected. Now press Send.");
+  }
+}
+
+function setAppPin() {
+  const pin = prompt("Create 4-digit PIN:");
+
+  if (!pin) return;
+
+  if (!/^\d{4}$/.test(pin)) {
+    alert("PIN must be exactly 4 digits!");
+    return;
+  }
+
+  localStorage.setItem("appPin", pin);
+  alert("PIN successfully set!");
+}
+
+function lockApp() {
+  const pin = localStorage.getItem("appPin");
+
+  if (!pin) {
+    alert("First set your PIN!");
+    return;
+    }
+
+  document.getElementById("lockOverlay").style.display = "flex";
+}
+
+function unlockApp() {
+  const savedPin = localStorage.getItem("appPin");
+
+  if (!savedPin) {
+    alert("First set your PIN!");
+    return;
+  }
+
+  const enteredPin = prompt("Enter your PIN:");
+
+  if (enteredPin === savedPin) {
+    document.getElementById("lockOverlay").style.display = "none";
+    alert("Correct PIN!");
+  } else {
+    alert("Wrong PIN!");
+  }
+}
+
+</script>
+
+</body>
+</html>
