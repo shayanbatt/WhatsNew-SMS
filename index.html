@@ -469,9 +469,6 @@ function sendMessage() {
 
   if (!text && !selectedMedia) return;
   if (!currentChatKey) return;
-
-   if (selectedMedia) {
-    const file = selectedMedia;
 if (selectedMedia) {
     const file = selectedMedia;
     const mediaType = file.type.startsWith("image/")
