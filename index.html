@@ -180,7 +180,7 @@ function createMessageElement(text,mine,mediaType,mediaData,save,timeValue){
   message.className=mine?"message my-message":"message";
   if(text){const textDiv=document.createElement("div");textDiv.className="message-text";textDiv.innerText=text;message.appendChild(textDiv)}
   if(mediaType&&mediaData){
-    const media=document.createElement(mediaType);media.src=mediaData;
+   const media=document.createElement(mediaType==="image"?"img":mediaType);media.src=mediaData;
     if(mediaType==="video"||mediaType==="audio")media.controls=true;
     message.appendChild(media);
   }
