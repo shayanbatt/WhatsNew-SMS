@@ -54,19 +54,33 @@ body{background:#e9edef}
 #lockOverlay{display:none;position:fixed;inset:0;background:#fff;z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:25px}
 #lockOverlay button{padding:12px 20px;border:0;border-radius:8px;background:#00a884;color:#fff}
 .empty{color:#667781;padding:15px}
+
+.account-card,.feature-card{background:#f7f9fa;border:1px solid #e3e7e9;border-radius:12px;padding:14px;margin:12px 0}
+.account-card label{display:block;font-size:13px;color:#52616b;margin:10px 0 5px}
+.account-card input,.account-card textarea,.feature-card input,.feature-card select{width:100%;padding:11px;border:1px solid #ccd3d8;border-radius:8px;background:#fff;font-size:15px}
+.feature-card button,.account-card button{padding:9px 12px;margin:6px 5px 4px 0;background:#00a884;color:white;border:0;border-radius:7px}
+.small-note{font-size:12px;color:#667781;line-height:1.5}
+.status-ring{display:inline-flex;width:42px;height:42px;border:3px solid #00a884;border-radius:50%;align-items:center;justify-content:center;margin-right:9px}
+.status-media{max-width:100%;max-height:240px;border-radius:10px;margin-top:8px}
+.call-overlay{position:fixed;inset:0;background:#075e54;color:white;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:25px}
+.call-overlay button{border:0;border-radius:50%;width:58px;height:58px;font-size:22px;margin:6px;background:#fff;color:#075e54}
+.message-actions{display:flex;gap:5px;justify-content:flex-end;margin-top:5px}
+.message-actions button{font-size:11px;padding:4px 7px;border:0;border-radius:5px;background:#eef2f3;color:#334}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="header" id="mainHeader"><h1>WhatsNew SMS</h1></header>
 
+  <div style="padding:7px 12px;background:#fff8df;color:#725b19;font-size:11px;text-align:center">HTML demo · Messages and settings are stored on this phone only</div>
   <main id="home">
     <nav class="bottom-nav">
       <button class="active" onclick="showTab('Chats',this)">Chats</button>
       <button onclick="showTab('Status',this)">Status</button>
       <button onclick="showTab('Groups',this)">Groups</button>
       <button onclick="showTab('Calls',this)">Calls</button>
-      <button onclick="showTab('Lock',this)">Lock</button>
+      <button onclick="showTab('Account',this)">Account</button><button onclick="showTab('Lock',this)">Lock</button>
     </nav>
     <div class="search"><input id="searchInput" type="text" placeholder="Search chats..." oninput="filterChats()"></div>
     <section class="chat-list" id="chatList">
@@ -86,7 +100,7 @@ body{background:#e9edef}
     </div>
     <div class="messages" id="messages"></div>
     <div class="input-area">
-      <input type="file" id="mediaInput" accept="image/*,video/*,audio/*" hidden onchange="handleMedia(event)">
+      <input type="file" id="mediaInput" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt" hidden onchange="handleMedia(event)">
       <button type="button" onclick="document.getElementById('mediaInput').click()" title="Attach" aria-label="Attach file">＋</button>
       <div class="message-composer">
         <button type="button" class="tool-button" onclick="toggleEmojiPicker()" title="Emoji" aria-label="Choose emoji">😊</button>
@@ -99,6 +113,7 @@ body{background:#e9edef}
   </section>
 </div>
 
+<div class="call-overlay" id="callOverlay"><div style="font-size:54px">👤</div><h2 id="callName">Calling...</h2><p id="callState">Demo call screen</p><div><button onclick="toggleCallMute()">🎙️</button><button onclick="toggleCallSpeaker()">🔊</button><button onclick="endDemoCall()" style="background:#d93025;color:white">📞</button></div><p class="small-note" style="color:#e5eeee">Call screen preview only. Real phone/internet calling needs call signalling and a calling service.</p></div>
 <div id="lockOverlay">
   <h2>🔒 WhatsNew SMS is locked</h2>
   <p>Enter your PIN to continue.</p>
@@ -192,7 +207,7 @@ function createMessageElement(text,mine,mediaType,mediaData,save,timeValue){
   message.className=mine?"message my-message":"message";
   if(text){const textDiv=document.createElement("div");textDiv.className="message-text";textDiv.innerText=text;message.appendChild(textDiv)}
   if(mediaType&&mediaData){
-    const media=document.createElement(mediaType);media.src=mediaData;
+    const media=document.createElement(mediaType==="image"?"img":mediaType);media.src=mediaData;
     if(mediaType==="video"||mediaType==="audio")media.controls=true;
     message.appendChild(media);
   }
@@ -285,11 +300,7 @@ function handleMedia(event){
   selectedMedia=event.target.files[0]||null;
   if(selectedMedia)alert("File selected. Now press Send.");
 }
-function addStatus(){
-  const value=prompt("Apna status likho:");if(!value||!value.trim())return;
-  const statuses=JSON.parse(localStorage.getItem("statuses")||"[]");statuses.push(value.trim());
-  localStorage.setItem("statuses",JSON.stringify(statuses));showTab("Status");
-}
+function addStatus(){addTextStatus()}
 function createGroup(){
   const name=prompt("Enter Group Name:");if(!name||!name.trim())return;
   const members=prompt("Enter Members Names:")||"";
@@ -333,6 +344,54 @@ function unlockApp(){
   if(entered===savedPin){document.getElementById("lockOverlay").style.display="none";alert("Correct PIN!")}
   else alert("Wrong PIN!");
 }
+
+
+/* PART 8 enhancement layer: local demo features and validation */
+const APP_VERSION='WhatsNew SMS demo 2.0';
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback))}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert('Phone storage full. Please remove some old media.');return false}}
+function showTab(tab,button){
+  document.getElementById('chatScreen').style.display='none';document.getElementById('mainHeader').style.display='flex';document.getElementById('home').style.display='flex';
+  const ts=document.getElementById('tabScreen'), list=document.getElementById('chatList'), search=document.querySelector('.search'), nav=document.querySelector('.bottom-nav');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');
+  if(tab==='Chats'){ts.style.display='none';list.style.display='block';search.style.display='block';nav.style.display='flex';return}
+  list.style.display='none';search.style.display='none';nav.style.display='flex';ts.style.display='block';
+  if(tab==='Status')renderStatusScreen();
+  else if(tab==='Groups'){ts.innerHTML='<h2>👥 Groups</h2><button onclick="createGroup()">＋ Create Group</button><div id="groupList"></div>';renderGroups()}
+  else if(tab==='Calls')renderCallsScreen();
+  else if(tab==='Account')renderAccountScreen();
+  else if(tab==='Lock'){ts.innerHTML='<h2>🔒 App Lock</h2><p>Protect your chats with a PIN on this device.</p><button onclick="setAppPin()">🔑 Set PIN</button><button onclick="lockApp()">🔒 Lock Now</button><button onclick="unlockApp()">🔓 Unlock</button><hr><p class="small-note">Demo lock is stored on this device only. It is not server authentication.</p>'}
+}
+function renderStatusScreen(){
+ const ts=document.getElementById('tabScreen'), now=Date.now();let statuses=readStore('statusItems',[]).filter(s=>now-s.time<86400000);writeStore('statusItems',statuses);
+ ts.innerHTML='<h2>Updates / Status</h2><div class="feature-card"><button onclick="addTextStatus()">＋ Text status</button><button onclick="addMediaStatus()">📷 Photo / Video status</button><label class="small-note">Who can see my status?</label><select id="statusPrivacy"><option>My contacts</option><option>My contacts except...</option><option>Only share with...</option></select><button onclick="saveStatusPrivacy()">Save privacy</button><p class="small-note">Status automatically expires after 24 hours on this device.</p></div><div id="statusItems"></div>';
+ const savedPrivacy=readStore('privacy',{status:'My contacts'});document.getElementById('statusPrivacy').value=savedPrivacy.status||'My contacts';
+ const box=document.getElementById('statusItems');if(!statuses.length)box.innerHTML='<p class="empty">No recent status. Add your first status.</p>';
+ statuses.slice().reverse().forEach((s,i)=>{const item=document.createElement('div');item.className='status-item';const title=document.createElement('b');title.innerText='🟢 '+(s.owner||'My Status');const body=document.createElement('p');body.innerText=s.text||'';item.append(title,body);if(s.data){const el=document.createElement(s.type==='image'?'img':s.type);el.src=s.data;el.className='status-media';if(s.type==='video')el.controls=true;item.appendChild(el)}const meta=document.createElement('p');meta.className='small-note';meta.innerText='Views: '+(s.views||0)+' · '+new Date(s.time).toLocaleString();item.appendChild(meta);const reply=document.createElement('button');reply.textContent='Reply';reply.onclick=()=>{const v=prompt('Reply to this status:');if(v){const a=readStore('statusReplies',[]);a.push({to:s.owner||'My Status',text:v,time:Date.now()});writeStore('statusReplies',a);alert('Reply saved on this device.')}};item.appendChild(reply);const view=document.createElement('button');view.textContent='View status';view.onclick=()=>{s.views=(s.views||0)+1;writeStore('statusItems',statuses);alert((s.text||'Status')+'\nViews: '+s.views)};item.appendChild(view);box.appendChild(item)});
+}
+function saveStatusPrivacy(){const p=readStore('privacy',{last:'Everyone',photo:'Everyone'});p.status=document.getElementById('statusPrivacy').value;writeStore('privacy',p);alert('Status privacy saved on this device.') }
+function addTextStatus(){const text=prompt('Write your status:');if(!text||!text.trim())return;const a=readStore('statusItems',[]);a.push({owner:'My Status',text:text.trim(),time:Date.now(),views:0});writeStore('statusItems',a);renderStatusScreen()}
+function addMediaStatus(){const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.onchange=()=>{const f=input.files[0];if(!f)return;if(f.size>5*1024*1024){alert('Status file must be under 5 MB in this demo.');return}const r=new FileReader();r.onload=()=>{const a=readStore('statusItems',[]);a.push({owner:'My Status',text:f.name,type:f.type.startsWith('image/')?'image':'video',data:r.result,time:Date.now(),views:0});if(writeStore('statusItems',a))renderStatusScreen()};r.readAsDataURL(f)};input.click()}
+function renderGroups(){const list=document.getElementById('groupList');if(!list)return;list.innerHTML='';const groups=readStore('groups',[]);if(!groups.length){list.innerHTML='<p class="empty">No groups created yet.</p>';return}groups.forEach((g,i)=>{const item=document.createElement('div');item.className='group-item';const h=document.createElement('h3');h.innerText='👥 '+g.name;const p=document.createElement('p');p.innerText='Members: '+(g.members||[]).join(', ');const d=document.createElement('p');d.className='small-note';d.innerText=(g.description||'No description')+' · Admin: '+(g.admin||'You');const open=document.createElement('button');open.textContent='Open group';open.onclick=()=>openGroupChat(g.name,(g.members||[]).join(', '));const manage=document.createElement('button');manage.textContent='Manage';manage.onclick=()=>manageGroup(i);item.append(h,p,d,open,manage);list.appendChild(item)})}
+function createGroup(){const name=prompt('Enter group name:');if(!name||!name.trim())return;const raw=prompt('Enter member names separated by commas:','Ali, Shahid')||'';const members=raw.split(',').map(x=>x.trim()).filter(Boolean);const description=prompt('Group description (optional):','')||'';const groups=readStore('groups',[]);groups.push({name:name.trim(),members,description,admin:'You',muted:false});writeStore('groups',groups);renderGroups()}
+function manageGroup(i){const groups=readStore('groups',[]),g=groups[i];if(!g)return;const action=prompt('Group: '+g.name+'\nType: add / remove / description / admin / mute / delete');if(!action)return;const a=action.toLowerCase();if(a==='add'){const n=prompt('Member name to add:');if(n){g.members=g.members||[];g.members.push(n.trim())}}else if(a==='remove'){const n=prompt('Exact member name to remove:\n'+(g.members||[]).join(', '));g.members=(g.members||[]).filter(x=>x.toLowerCase()!==String(n||'').toLowerCase())}else if(a==='description'){g.description=prompt('New group description:',g.description||'')||''}else if(a==='admin'){g.admin=prompt('New admin name:',g.admin||'You')||g.admin}else if(a==='mute'){g.muted=!g.muted;alert('Group notifications '+(g.muted?'muted':'enabled'))}else if(a==='delete'){if(confirm('Delete this group from this device?'))groups.splice(i,1)}else{alert('Unknown action')}writeStore('groups',groups);renderGroups()}
+function renderCallsScreen(){const calls=readStore('calls',[]),ts=document.getElementById('tabScreen');ts.innerHTML='<h2>📞 Calls</h2><div class="feature-card"><button onclick="makeCall(\'Voice\')">📞 Voice call</button><button onclick="makeCall(\'Video\')">📹 Video call</button></div><h3>Call history</h3>'+(calls.length?calls.map(c=>'<div class="call-item">'+escapeHTML(typeof c==='string'?c:c.label)+' </div>').join(''):'<p class="empty">No calls yet.</p>')+'<p class="small-note">Incoming call screen and call controls are preview only. Real voice/video calls need WebRTC plus a signalling server.</p>'}
+function showIncomingCall(){document.getElementById('callName').innerText='Incoming call · Ali';document.getElementById('callState').innerText='Incoming call screen preview';document.getElementById('callOverlay').style.display='flex'}
+let callTimer=null;function makeCall(type){const name=prompt('Who do you want to call?','Ali');if(!name)return;const calls=readStore('calls',[]);calls.unshift({label:type+' call · '+name+' · '+new Date().toLocaleString(),time:Date.now()});writeStore('calls',calls);document.getElementById('callName').innerText=name;document.getElementById('callState').innerText=type+' call · Connecting (demo)';document.getElementById('callOverlay').style.display='flex';}
+function endDemoCall(){document.getElementById('callOverlay').style.display='none';renderCallsScreen()}
+function toggleCallMute(){alert('Mute control preview only.')};function toggleCallSpeaker(){alert('Speaker control preview only.')}
+function renderAccountScreen(){const p=readStore('profile',{name:'',phone:'',about:'Hey there! I am using WhatsNew SMS.'}),ts=document.getElementById('tabScreen');ts.innerHTML='<h2>👤 Account & Security</h2><div class="account-card"><label>Profile photo</label><input id="profilePhotoFile" type="file" accept="image/*" onchange="saveProfilePhoto(event)"><img id="profilePhotoPreview" style="width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin:8px 0" src="'+(p.photo||'')+'" onerror="this.style.display=&quot;none&quot;"><label>Profile name</label><input id="profileName" value="'+escapeHTML(p.name)+'" placeholder="Your name"><label>Mobile number</label><input id="profilePhone" value="'+escapeHTML(p.phone)+'" inputmode="tel" placeholder="Mobile number"><label>About</label><input id="profileAbout" value="'+escapeHTML(p.about)+'"><button onclick="saveProfile()">Save profile</button><p class="small-note">Profile data is saved locally in this browser.</p></div><div class="account-card"><h3>Registration / Login</h3><label>Email or mobile</label><input id="loginId" placeholder="Email or mobile"><button onclick="demoOtp()">Request demo OTP</button><label>Enter demo OTP</label><input id="otpCode" inputmode="numeric" placeholder="OTP"><button onclick="verifyDemoOtp()">Verify demo OTP</button><p class="small-note">Demo OTP is shown on screen for testing only. This is not secure server-side OTP authentication.</p></div><div class="account-card"><h3>Privacy settings</h3><label>Last seen</label><select id="privacyLast"><option>Everyone</option><option>My contacts</option><option>Nobody</option></select><label>Profile photo visibility</label><select id="privacyPhoto"><option>Everyone</option><option>My contacts</option><option>Nobody</option></select><label>Status visibility</label><select id="privacyStatus"><option>My contacts</option><option>My contacts except...</option><option>Only share with...</option></select><button onclick="savePrivacy()">Save privacy</button></div><div class="notice small-note">Security note: real OTP verification, secure login, account sync and privacy enforcement need a backend. Never use a demo OTP for a real account.</div>';const pr=readStore('privacy',{last:'Everyone',photo:'Everyone',status:'My contacts'});document.getElementById('privacyLast').value=pr.last;document.getElementById('privacyPhoto').value=pr.photo;document.getElementById('privacyStatus').value=pr.status}
+function saveProfilePhoto(event){const f=event.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('Profile photo must be under 2 MB.');return}const r=new FileReader();r.onload=()=>{const p=readStore('profile',{});p.photo=r.result;writeStore('profile',p);const img=document.getElementById('profilePhotoPreview');img.src=r.result;img.style.display='block'};r.readAsDataURL(f)}
+function saveProfile(){const old=readStore('profile',{});const p={photo:old.photo||'',name:document.getElementById('profileName').value.trim(),phone:document.getElementById('profilePhone').value.trim(),about:document.getElementById('profileAbout').value.trim()};if(p.phone&&!/^[+0-9 ()-]{7,20}$/.test(p.phone)){alert('Please enter a valid mobile number.');return}writeStore('profile',p);alert('Profile saved on this device.')}
+let demoOtpValue='';function demoOtp(){const id=document.getElementById('loginId').value.trim();if(!id){alert('Enter email or mobile first.');return}demoOtpValue=String(Math.floor(100000+Math.random()*900000));alert('DEMO OTP: '+demoOtpValue+'\nTesting only; no SMS was sent.')}
+function verifyDemoOtp(){if(document.getElementById('otpCode').value===demoOtpValue&&demoOtpValue){alert('Demo OTP verified on this device.');demoOtpValue=''}else alert('Incorrect demo OTP.')}
+function savePrivacy(){writeStore('privacy',{last:document.getElementById('privacyLast').value,photo:document.getElementById('privacyPhoto').value,status:document.getElementById('privacyStatus').value});alert('Privacy preferences saved locally. They are not enforced across other phones until a backend is connected.')}
+// Media send safety and support for photo/video/audio/document previews
+const originalSendMessage=sendMessage;
+sendMessage=function(){const input=document.getElementById('messageInput'),textValue=input.value.trim();if(!textValue&&!selectedMedia)return;if(selectedMedia&&selectedMedia.size>5*1024*1024){alert('For this HTML demo, choose a file smaller than 5 MB.');return}if(selectedMedia){const f=selectedMedia;const type=f.type.startsWith('image/')?'image':f.type.startsWith('video/')?'video':f.type.startsWith('audio/')?'audio':'document';const reader=new FileReader();reader.onload=()=>{if(type==='document'){createMessageElement('📎 '+f.name+' ('+Math.round(f.size/1024)+' KB)',true,'','',true)}else createMessageElement(textValue,true,type,reader.result,true);input.value='';selectedMedia=null;document.getElementById('mediaInput').value='';sendAutoReply()};reader.onerror=()=>alert('File read nahi ho saki.');reader.readAsDataURL(f)}else{createMessageElement(textValue,true,'','',true);input.value='';sendAutoReply()}}
+// Better group member handling and prevent Enter key from sending
+buildEmojiPicker();
+
 </script>
 </body>
 </html>
